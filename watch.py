@@ -5,6 +5,7 @@ URL = "https://testcisia.it/calendario.php?tolc=cents&l=gb&lingua=inglese"
 STATE_FILE = "state.json"
 CLOSED = "NOT LONGER AVAILABLE"
 
+
 def fetch_rows():
     r = requests.get(URL, headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
     r.raise_for_status()
@@ -13,9 +14,10 @@ def fetch_rows():
     for tr in soup.select("table tr"):
         td = [c.get_text(" ", strip=True) for c in tr.find_all("td")]
         if len(td) >= 8:
-            key = f"{td[0]}|{td[1]}|{td[3]}|{td[7]}"  # format|uni|city|date
+            key = f"{td[0]}|{td[1]}|{td[3]}|{td[7]}"
             rows[key] = {"state": td[6], "seats": td[5], "deadline": td[4]}
     return rows
+
 
 def notify(title, msg):
     requests.post(
@@ -25,11 +27,15 @@ def notify(title, msg):
         timeout=30,
     )
 
+
 new = fetch_rows()
 if not new:
     sys.exit("Tablo okunamadi, sayfa yapisi degismis olabilir")
 
-old = json.load(open(STATE_FILE)) if os.path.exists(STATE_FILE) else None
+try:
+    old = json.load(open(STATE_FILE)) if os.path.exists(STATE_FILE) else None
+except Exception:
+    old = None
 
 if old is not None:
     alerts = []
@@ -41,4 +47,5 @@ if old is not None:
     if alerts:
         notify("CISIA CEnT-S: basvuru hareketi", "\n".join(alerts[:10]))
 
-json.dump(new, open(STATE_FILE, "w"), indent=1, ensure_ascii=False)
+with open(STATE_FILE, "w") as f:
+    json.dump(new, f, indent=1, ensure_ascii=False)
