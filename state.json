@@ -5,8 +5,8 @@
   "deadline": "11/12/2026"
  },
  "CENT@UNI|Universita' degli studi di Messina|MESSINA|17/12/2026": {
-  "state": "AVAILABLE SEATS",
-  "seats": "2",
+  "state": "NOT LONGER AVAILABLE",
+  "seats": "---",
   "deadline": "11/12/2026"
  },
  "CENT@HOME|Sapienza Università di Roma|ROMA|17/12/2026": {
@@ -31,6 +31,11 @@
  },
  "CENT@HOME|Sapienza Università di Roma|ROMA|12/01/2027": {
   "state": "NOT LONGER AVAILABLE",
+  "seats": "---",
+  "deadline": "06/01/2027"
+ },
+ "CENT@UNI|Universita' Degli Studi di Trieste|TRIESTE|12/01/2027": {
+  "state": "NOT BOOKABLE",
   "seats": "---",
   "deadline": "06/01/2027"
  },
